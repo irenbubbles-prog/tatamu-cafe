@@ -194,3 +194,26 @@ a.logout-button:hover {
     background: #805238 !important;
     color: #ffffff !important;
 }
+/* TOMBOL KELUAR SEMUA HALAMAN ADMIN */
+.logout-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px !important;
+    min-width: 75px;
+    background: #623b27 !important;
+    color: #ffffff !important;
+    border: 1px solid #9d7b65 !important;
+    border-radius: 8px !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.logout-button:hover {
+    background: #805238 !important;
+    color: #ffffff !important;
+}
