@@ -243,7 +243,7 @@ if (isset($blogs['error'])) {
                 <p>Atur artikel dan informasi Tatamu Cafe & Gelato.</p>
             </div>
 
-            <a href="logout.php" class="logout">Keluar</a>
+            <a href="logout.php" class="logout-button">Keluar</a>
         </header>
 
         <section class="form-card">

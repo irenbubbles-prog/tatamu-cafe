@@ -274,7 +274,7 @@ $mapsUrlValue = $currentSettings['maps_url'] ?? '';
                 href="logout.php"
                 id="logoutButton"
                 style="text-decoration:none;"
-            >
+             class="logout-button">
                 Keluar
             </a>
 

@@ -340,7 +340,7 @@ if (isset($gallery['error'])) {
                 <h1>Kelola Galeri</h1>
                 <p>Tambah dan kelola foto dokumentasi Tatamu Cafe.</p>
             </div>
-            <a href="logout.php" class="logout">Keluar</a>
+            <a href="logout.php" class="logout-button">Keluar</a>
         </header>
 
         <section class="form-card">

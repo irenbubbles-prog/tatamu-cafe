@@ -276,7 +276,7 @@ if ($editId !== '') {
                 <p>Kelola ulasan dan pengalaman pelanggan Tatamu Cafe.</p>
             </div>
 
-            <a href="logout.php" class="logout" style="text-decoration:none;">
+            <a href="logout.php" class="logout-button" style="text-decoration:none;">
                 Keluar
             </a>
         </header>
