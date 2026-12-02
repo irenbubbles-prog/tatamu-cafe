@@ -1,4 +1,3 @@
-
 <?php
 
 define('SUPABASE_URL', 'https://dqtltraklwypoiqvlyoo.supabase.co');
