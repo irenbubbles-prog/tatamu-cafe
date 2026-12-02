@@ -15,17 +15,19 @@
 <body>
 
 <header class="navbar">
-    <a href="index.html" class="logo"><img src="assets/tatamu-logo-horizontal-kuning.png" alt="Tatamu Cafe, Gelato, Workspace"></a>
+    <a href="index.php" class="logo">
+        <img src="assets/tatamu-logo-horizontal-kuning.png" alt="Tatamu Cafe, Gelato, Workspace">
+    </a>
 
     <nav>
-        <a href="index.html#home">Home</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#menu">Menu</a>
-        <a href="index.html#blog">Blog</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="index.php#home">Home</a>
+        <a href="index.php#about">About</a>
+        <a href="index.php#menu">Menu</a>
+        <a href="index.php#blog">Blog</a>
+        <a href="index.php#contact">Contact</a>
     </nav>
 
-    <a href="index.html#menu" class="nav-button">Explore Menu ↗</a>
+    <a href="index.php#menu" class="nav-button">Explore Menu ↗</a>
 </header>
 
 <main>
@@ -80,7 +82,7 @@
     </div>
 
     <div style="text-align:center; margin-top:45px;">
-        <a href="index.html#blog" class="primary-button">← Back to Blog</a>
+        <a href="index.php#blog" class="primary-button">← Back to Blog</a>
     </div>
 
 </section>
@@ -88,7 +90,9 @@
 </main>
 
 <footer>
-    <a href="index.html" class="logo"><img src="assets/tatamu-logo-horizontal-kuning.png" alt="Tatamu Cafe, Gelato, Workspace"></a>
+    <a href="index.php" class="logo">
+        <img src="assets/tatamu-logo-horizontal-kuning.png" alt="Tatamu Cafe, Gelato, Workspace">
+    </a>
     <p>Made with love for your little moments.</p>
     <small>© 2026 TATAMU Cafe & Gelato. All rights reserved.</small>
 </footer>

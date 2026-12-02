@@ -1,4 +1,13 @@
 
+<?php
+require_once __DIR__ . '/config/functions.php';
+
+$menus = getSupabaseData('menu_items', 'select=*,categories(name)&is_available=eq.true&order=created_at.desc');
+$blogs = getSupabaseData('blogs', 'select=*&is_published=eq.true&order=created_at.desc');
+$gallery = getSupabaseData('gallery', 'select=*&order=created_at.desc');
+$testimonials = getSupabaseData('testimonials', 'select=*&is_visible=eq.true&order=created_at.desc');
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -127,9 +136,47 @@
         </p>
     </div>
 
-    <!-- MENU DARI SUPABASE -->
     <div class="menu-grid" id="publicMenuGrid">
-        <p id="menuLoadMessage">Memuat menu...</p>
+
+        <?php if (isset($menus['error'])): ?>
+
+            <p>Menu belum dapat dimuat.</p>
+
+        <?php elseif (!empty($menus)): ?>
+
+            <?php foreach ($menus as $menu): ?>
+
+                <div class="menu-card">
+
+                    <div class="menu-image">
+                        <img
+                            src="<?= htmlspecialchars($menu['image_url'] ?? '') ?>"
+                            alt="<?= htmlspecialchars($menu['name'] ?? 'Menu') ?>"
+                        >
+                    </div>
+
+                    <div class="menu-content">
+                        <h3><?= htmlspecialchars($menu['name'] ?? '') ?></h3>
+
+                        <p>
+                            <?= htmlspecialchars($menu['description'] ?? '') ?>
+                        </p>
+
+                        <span class="menu-price">
+                            Rp <?= number_format((float)($menu['price'] ?? 0), 0, ',', '.') ?>
+                        </span>
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        <?php else: ?>
+
+            <p>Belum ada menu tersedia.</p>
+
+        <?php endif; ?>
+
     </div>
 
     <p class="menu-disclaimer">
@@ -177,10 +224,34 @@
     </div>
 
     <div class="gallery-grid" id="publicGalleryGrid">
-        <p id="galleryLoadMessage">Memuat galeri...</p>
+
+        <?php if (isset($gallery['error'])): ?>
+
+            <p>Galeri belum dapat dimuat.</p>
+
+        <?php elseif (!empty($gallery)): ?>
+
+            <?php foreach ($gallery as $photo): ?>
+
+                <div class="gallery-item">
+                    <img
+                        src="<?= htmlspecialchars($photo['image_url'] ?? '') ?>"
+                        alt="<?= htmlspecialchars($photo['title'] ?? 'Galeri Tatamu') ?>"
+                    >
+                </div>
+
+            <?php endforeach; ?>
+
+        <?php else: ?>
+
+            <p>Belum ada foto galeri.</p>
+
+        <?php endif; ?>
+
     </div>
 
 </section>
+
 
 
 
@@ -199,10 +270,54 @@
     </div>
 
     <div class="blog-grid" id="publicBlogGrid">
-        <p id="blogLoadMessage">Memuat artikel...</p>
+
+        <?php if (isset($blogs['error'])): ?>
+
+            <p>Artikel belum dapat dimuat.</p>
+
+        <?php elseif (!empty($blogs)): ?>
+
+            <?php foreach ($blogs as $blog): ?>
+
+                <a
+                    href="blog-detail.php?slug=<?= urlencode($blog['slug']) ?>"
+                    class="blog-card"
+                    style="text-decoration: none; color: inherit;"
+                >
+
+                    <div class="blog-image">
+                        <img
+                            src="<?= htmlspecialchars($blog['image_url'] ?? '') ?>"
+                            alt="<?= htmlspecialchars($blog['title'] ?? 'Artikel Tatamu') ?>"
+                        >
+                    </div>
+
+                    <div class="blog-content">
+
+                        <h3>
+                            <?= htmlspecialchars($blog['title'] ?? '') ?>
+                        </h3>
+
+                        <p>
+                            <?= htmlspecialchars($blog['excerpt'] ?? '') ?>
+                        </p>
+
+                    </div>
+
+                </a>
+
+            <?php endforeach; ?>
+
+        <?php else: ?>
+
+            <p>Belum ada artikel.</p>
+
+        <?php endif; ?>
+
     </div>
 
 </section>
+
 
 
 
@@ -217,9 +332,39 @@
     </h2>
 
     <div class="testimonial-grid" id="publicTestimonialGrid">
-        <p id="testimonialLoadMessage">
-            Memuat ulasan pelanggan...
-        </p>
+
+        <?php if (isset($testimonials['error'])): ?>
+
+            <p>Ulasan belum dapat dimuat.</p>
+
+        <?php elseif (!empty($testimonials)): ?>
+
+            <?php foreach ($testimonials as $review): ?>
+
+                <div class="testimonial-card">
+
+                    <p class="testimonial-message">
+                        "<?= htmlspecialchars($review['message'] ?? '') ?>"
+                    </p>
+
+                    <h3>
+                        <?= htmlspecialchars($review['customer_name'] ?? 'Pelanggan') ?>
+                    </h3>
+
+                    <div class="testimonial-rating">
+                        <?= str_repeat('★', max(0, min(5, (int)($review['rating'] ?? 0)))) ?>
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        <?php else: ?>
+
+            <p>Belum ada ulasan pelanggan.</p>
+
+        <?php endif; ?>
+
     </div>
 
 </section>
@@ -412,7 +557,6 @@
 </footer>
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 
 </body>

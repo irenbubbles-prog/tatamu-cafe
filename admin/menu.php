@@ -1,0 +1,444 @@
+
+<?php
+session_start();
+
+if (empty($_SESSION['admin_id']) || empty($_SESSION['access_token'])) {
+    header('Location: login.php');
+    exit;
+}
+
+require_once __DIR__ . '/../config/supabase.php';
+
+// FUNGSI REQUEST KE SUPABASE
+function supabaseRequest($method, $endpoint, $data = null) {
+    $url = SUPABASE_URL . '/rest/v1/' . $endpoint;
+
+    $headers = [
+        'apikey: ' . SUPABASE_KEY,
+        'Authorization: Bearer ' . $_SESSION['access_token'],
+        'Content-Type: application/json',
+        'Accept: application/json'
+    ];
+
+    if ($method === 'POST') {
+        $headers[] = 'Prefer: return=representation';
+    }
+
+    if ($method === 'PATCH') {
+        $headers[] = 'Prefer: return=representation';
+    }
+
+    $ch = curl_init($url);
+
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_HTTPHEADER => $headers,
+        CURLOPT_TIMEOUT => 20
+    ]);
+
+    if ($data !== null) {
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+    }
+
+    $response = curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+    if ($response === false) {
+        $error = curl_error($ch);
+        curl_close($ch);
+        return ['error' => $error];
+    }
+
+    curl_close($ch);
+
+    $result = json_decode($response, true);
+
+    if ($status >= 400) {
+        return [
+            'error' => $result['message'] ?? $result['details'] ?? 'Permintaan gagal.',
+            'status' => $status
+        ];
+    }
+
+    return $result;
+}
+
+// FUNGSI FORMAT HTML
+function e($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
+// PESAN
+$message = '';
+$messageType = '';
+
+// AMBIL KATEGORI
+$categories = supabaseRequest(
+    'GET',
+    'categories?select=id,name&order=name.asc'
+);
+
+if (isset($categories['error'])) {
+    $categories = [];
+    $message = 'Gagal memuat kategori: ' . $categories['error'];
+    $messageType = 'error';
+}
+
+// PROSES FORM
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $action = $_POST['action'] ?? '';
+
+    // TAMBAH MENU
+    if ($action === 'save') {
+
+        $menuId = trim($_POST['menu_id'] ?? '');
+
+        $name = trim($_POST['name'] ?? '');
+        $categoryId = trim($_POST['category_id'] ?? '');
+        $price = $_POST['price'] ?? '';
+        $description = trim($_POST['description'] ?? '');
+        $imageUrl = trim($_POST['image_url'] ?? '');
+
+        $menuData = [
+            'name' => $name,
+            'category_id' => $categoryId,
+            'price' => (float) $price,
+            'description' => $description,
+            'image_url' => $imageUrl !== '' ? $imageUrl : null,
+            'is_best_seller' => isset($_POST['best_seller']),
+            'is_available' => isset($_POST['available'])
+        ];
+
+        if ($name === '' || $categoryId === '' || !is_numeric($price) || (float) $price < 0) {
+            $message = 'Lengkapi nama, kategori, dan harga dengan benar.';
+            $messageType = 'error';
+
+        } else {
+
+            if ($menuId !== '') {
+                $result = supabaseRequest(
+                    'PATCH',
+                    'menu_items?id=eq.' . urlencode($menuId),
+                    $menuData
+                );
+
+                $successMessage = 'Menu berhasil diperbarui!';
+
+            } else {
+                $result = supabaseRequest(
+                    'POST',
+                    'menu_items',
+                    $menuData
+                );
+
+                $successMessage = 'Menu berhasil ditambahkan!';
+            }
+
+            if (isset($result['error'])) {
+                $message = 'Gagal menyimpan menu: ' . $result['error'];
+                $messageType = 'error';
+            } else {
+                $message = $successMessage;
+                $messageType = 'success';
+            }
+        }
+    }
+
+    // HAPUS MENU
+    if ($action === 'delete') {
+
+        $menuId = trim($_POST['menu_id'] ?? '');
+
+        if ($menuId !== '') {
+            $result = supabaseRequest(
+                'DELETE',
+                'menu_items?id=eq.' . urlencode($menuId)
+            );
+
+            if (isset($result['error'])) {
+                $message = 'Gagal menghapus menu: ' . $result['error'];
+                $messageType = 'error';
+            } else {
+                $message = 'Menu berhasil dihapus!';
+                $messageType = 'success';
+            }
+        }
+    }
+}
+
+// AMBIL MENU
+$menus = supabaseRequest(
+    'GET',
+    'menu_items?select=id,name,price,description,image_url,is_best_seller,is_available,category_id,categories(name)&order=created_at.desc'
+);
+
+if (isset($menus['error'])) {
+    $menus = [];
+    $message = 'Gagal mengambil menu: ' . $menus['error'];
+    $messageType = 'error';
+}
+
+// DATA MENU UNTUK EDIT
+$editMenu = null;
+
+if (!empty($_GET['edit'])) {
+    $editResult = supabaseRequest(
+        'GET',
+        'menu_items?select=*&id=eq.' . urlencode($_GET['edit'])
+    );
+
+    if (is_array($editResult) && !isset($editResult['error']) && !empty($editResult)) {
+        $editMenu = $editResult[0];
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Menu - Tatamu Cafe</title>
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="brand-logo" src="../assets/tatamu-logo-horizontal-kuning.png" alt="Tatamu Cafe, Gelato, Workspace">
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.php">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="menu.php" class="active">
+                <span class="nav-icon">☕</span>
+                <span>Kelola Menu</span>
+            </a>
+
+            <a href="blog.php">
+                <span class="nav-icon">✎</span>
+                <span>Kelola Blog</span>
+            </a>
+
+            <a href="gallery.php">
+                <span class="nav-icon">▧</span>
+                <span>Galeri</span>
+            </a>
+
+            <a href="testimoni.php">
+                <span class="nav-icon">☆</span>
+                <span>Testimoni</span>
+            </a>
+
+            <a href="settings.php">
+                <span class="nav-icon">⚙</span>
+                <span>Pengaturan Cafe</span>
+            </a>
+        </nav>
+
+        <a href="../index.php" class="back">← Kembali ke Website</a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Kelola Menu</h1>
+                <p>Atur daftar menu Tatamu Cafe & Gelato.</p>
+            </div>
+
+            <a href="logout.php" class="logout">Keluar</a>
+        </header>
+
+        <section class="content">
+
+            <div class="form-card">
+
+                <h2 id="formTitle">
+                    <?= $editMenu ? 'Edit Menu' : 'Tambah Menu Baru' ?>
+                </h2>
+
+                <form method="POST" action="menu.php" id="menuForm">
+
+                    <input type="hidden" name="action" value="save">
+
+                    <input
+                        type="hidden"
+                        name="menu_id"
+                        value="<?= e($editMenu['id'] ?? '') ?>"
+                    >
+
+                    <label>Nama Menu</label>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Contoh: Matcha Gelato"
+                        value="<?= e($editMenu['name'] ?? '') ?>"
+                        required
+                    >
+
+                    <label>Kategori</label>
+                    <select name="category_id" required>
+                        <option value="">Pilih kategori</option>
+
+                        <?php foreach ($categories as $category): ?>
+                            <option
+                                value="<?= e($category['id']) ?>"
+                                <?= isset($editMenu['category_id']) && $editMenu['category_id'] == $category['id'] ? 'selected' : '' ?>
+                            >
+                                <?= e($category['name']) ?>
+                            </option>
+                        <?php endforeach; ?>
+
+                    </select>
+
+                    <label>Harga (Rp)</label>
+                    <input
+                        type="number"
+                        name="price"
+                        min="0"
+                        placeholder="Contoh: 25000"
+                        value="<?= e($editMenu['price'] ?? '') ?>"
+                        required
+                    >
+
+                    <label>Deskripsi</label>
+                    <textarea
+                        name="description"
+                        placeholder="Deskripsi menu..."
+                    ><?= e($editMenu['description'] ?? '') ?></textarea>
+
+                    <label>Link Foto Menu</label>
+                    <input
+                        type="url"
+                        name="image_url"
+                        placeholder="https://..."
+                        value="<?= e($editMenu['image_url'] ?? '') ?>"
+                    >
+
+                    <label class="check">
+                        <input
+                            type="checkbox"
+                            name="best_seller"
+                            <?= !empty($editMenu['is_best_seller']) ? 'checked' : '' ?>
+                        >
+                        Tandai sebagai Best Seller
+                    </label>
+
+                    <label class="check">
+                        <input
+                            type="checkbox"
+                            name="available"
+                            <?= !isset($editMenu['is_available']) || $editMenu['is_available'] ? 'checked' : '' ?>
+                        >
+                        Menu tersedia
+                    </label>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="saveButton">
+                            <?= $editMenu ? 'Simpan Perubahan' : 'Simpan Menu' ?>
+                        </button>
+
+                        <?php if ($editMenu): ?>
+                            <a href="menu.php" class="cancel">Batal Edit</a>
+                        <?php endif; ?>
+                    </div>
+
+                    <p id="formMessage" class="<?= e($messageType) ?>">
+                        <?= e($message) ?>
+                    </p>
+
+                </form>
+            </div>
+
+            <div class="table-card">
+
+                <div class="table-heading">
+                    <h2>Daftar Menu</h2>
+                    <a href="menu.php" id="refreshButton">Muat Ulang</a>
+                </div>
+
+                <p id="listMessage">
+                    <?= empty($menus) ? 'Belum ada menu. Silakan tambahkan menu baru.' : '' ?>
+                </p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Menu</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Status</th>
+                                <th>Best Seller</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="menuTable">
+
+                            <?php foreach ($menus as $menu): ?>
+                                <tr>
+                                    <td><?= e($menu['name']) ?></td>
+
+                                    <td>
+                                        <?= e($menu['categories']['name'] ?? '-') ?>
+                                    </td>
+
+                                    <td>
+                                        Rp <?= number_format((float) $menu['price'], 0, ',', '.') ?>
+                                    </td>
+
+                                    <td>
+                                        <?= !empty($menu['is_available']) ? 'Tersedia' : 'Tidak tersedia' ?>
+                                    </td>
+
+                                    <td>
+                                        <?= !empty($menu['is_best_seller']) ? 'Ya' : 'Tidak' ?>
+                                    </td>
+
+                                    <td>
+                                        <a
+                                            href="menu.php?edit=<?= urlencode($menu['id']) ?>"
+                                            class="action-edit"
+                                        >
+                                            Edit
+                                        </a>
+
+                                        <form method="POST" action="menu.php" style="display:inline;"
+                                            onsubmit="return confirm('Yakin ingin menghapus menu ini?')">
+
+                                            <input type="hidden" name="action" value="delete">
+
+                                            <input
+                                                type="hidden"
+                                                name="menu_id"
+                                                value="<?= e($menu['id']) ?>"
+                                            >
+
+                                            <button type="submit" class="action-delete">
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>
