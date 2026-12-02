@@ -37,7 +37,7 @@ body {
 }
 
 .brand h2 {
-    color: #ffc629;
+    color: #fbb040;
     font-size: 28px;
     letter-spacing: 3px;
 }
@@ -65,7 +65,7 @@ body {
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
-    background: #ffc629;
+    background: #fbb040;
     color: #492817;
     font-weight: bold;
 }
@@ -169,7 +169,7 @@ form > textarea {
 }
 
 .check input {
-    accent-color: #d99b00;
+    accent-color: #fbb040;
 }
 
 .form-buttons,
@@ -178,7 +178,7 @@ form > textarea {
 }
 
 #saveButton {
-    background: #ffc629;
+    background: #fbb040;
     color: #492817;
     padding: 12px 22px;
 }

@@ -43,7 +43,7 @@ body {
 
 .subtitle {
     text-align: center;
-    color: #b58a32;
+    color: #fbb040;
     font-size: 11px;
     letter-spacing: 5px;
     margin-top: 5px;
@@ -80,7 +80,7 @@ input {
 }
 
 input:focus {
-    border-color: #dcae37;
+    border-color: #fbb040;
 }
 
 button {
@@ -89,7 +89,7 @@ button {
     margin-top: 25px;
     border: none;
     border-radius: 9px;
-    background: #ffc629;
+    background: #fbb040;
     color: #492817;
     font-weight: bold;
     font-size: 15px;
@@ -97,7 +97,8 @@ button {
 }
 
 button:hover {
-    background: #edb51e;
+    background: #fbb040;
+    filter: brightness(.95);
 }
 
 button:disabled {

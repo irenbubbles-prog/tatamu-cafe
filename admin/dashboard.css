@@ -46,7 +46,7 @@ body {
 .brand p {
     font-size: 9px;
     letter-spacing: 4px;
-    color: #ffc629;
+    color: #fbb040;
     margin-top: 5px;
 }
 
@@ -70,7 +70,7 @@ body {
 }
 
 .nav-link.active {
-    background: #ffc629;
+    background: #fbb040;
     color: #492817;
     font-weight: bold;
 }
@@ -88,7 +88,7 @@ body {
 .nav-link small {
     margin-left: auto;
     font-size: 9px;
-    color: #ffc629;
+    color: #fbb040;
 }
 
 .sidebar-bottom {
@@ -141,7 +141,7 @@ body {
 
 .top-label,
 .welcome-label {
-    color: #b58a32;
+    color: #fbb040;
     font-size: 10px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -162,7 +162,7 @@ body {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: #ffc629;
+    background: #fbb040;
     display: grid;
     place-items: center;
     font-weight: bold;
@@ -191,7 +191,7 @@ body {
 }
 
 .welcome-section .welcome-label {
-    color: #ffc629;
+    color: #fbb040;
 }
 
 .welcome-section h2 {
@@ -208,7 +208,7 @@ body {
 .welcome-decoration {
     font-size: 110px;
     font-weight: bold;
-    color: rgba(255, 198, 41, 0.25);
+    color: rgba(251, 176, 64, 0.25);
 }
 
 .section-heading {
@@ -233,7 +233,7 @@ body {
 
 #refreshButton {
     padding: 10px 15px;
-    background: #ffc629;
+    background: #fbb040;
     border: none;
     color: #492817;
     border-radius: 7px;
@@ -332,7 +332,7 @@ body {
 
 .coming-soon {
     margin-left: auto;
-    color: #a27a24;
+    color: #fbb040;
     background: #fff3ce;
     border-radius: 20px;
     padding: 6px 10px;

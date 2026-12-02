@@ -2,8 +2,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --yellow: #ffc629;
-    --yellow-light: #ffe49a;
+    --yellow: #fbb040;
+    --yellow-light: #fde3b3;
     --brown: #492817;
     --brown-dark: #29170f;
     --cream: #fff9ed;
@@ -201,7 +201,8 @@ form textarea:focus {
 }
 
 #saveButton:hover {
-    background: #f0b719;
+    background: #fbb040;
+    filter: brightness(.95);
 }
 
 #saveButton:disabled {

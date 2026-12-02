@@ -63,7 +63,7 @@ function e($value) {
         }
 
         .article-back:hover {
-            color: #bd8b22;
+            color: #fbb040;
             transform: translateX(-4px);
         }
 
@@ -74,7 +74,7 @@ function e($value) {
 
         .article-label {
             display: inline-block;
-            color: #a17a24;
+            color: #fbb040;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 3px;
@@ -116,7 +116,7 @@ function e($value) {
         .article-divider {
             width: 65px;
             height: 4px;
-            background: #ffc629;
+            background: #fbb040;
             border-radius: 10px;
             margin: 45px auto;
         }
@@ -148,7 +148,7 @@ function e($value) {
         }
 
         .article-home:hover {
-            background: #bd8b22;
+            background: #fbb040;
             transform: translateY(-3px);
         }
 

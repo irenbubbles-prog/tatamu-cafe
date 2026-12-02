@@ -78,7 +78,7 @@ body {
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
-    background: #ffc629;
+    background: #fbb040;
     color: #492817;
     font-weight: 600;
 }
@@ -174,7 +174,7 @@ form textarea {
 form input:focus,
 form textarea:focus {
     outline: none;
-    border-color: #ffc629;
+    border-color: #fbb040;
 }
 
 form textarea {
@@ -190,13 +190,14 @@ form textarea {
 }
 
 #saveButton {
-    background: #ffc629;
+    background: #fbb040;
     color: #492817;
     padding: 12px 22px;
 }
 
 #saveButton:hover {
-    background: #f0b900;
+    background: #fbb040;
+    filter: brightness(.95);
 }
 
 .cancel-button {
@@ -231,7 +232,8 @@ form textarea {
 }
 
 #refreshButton:hover {
-    background: #ffe49a;
+    background: #fbb040;
+    filter: brightness(1.08);
 }
 
 .gallery-grid {
