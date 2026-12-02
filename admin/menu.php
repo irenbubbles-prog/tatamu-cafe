@@ -253,7 +253,7 @@ if (!empty($_GET['edit'])) {
                 <p>Atur daftar menu Tatamu Cafe & Gelato.</p>
             </div>
 
-            <a href="logout.php" class="logout">Keluar</a>
+            <a href="logout.php" class="logout-button">Keluar</a>
         </header>
 
         <section class="content">
