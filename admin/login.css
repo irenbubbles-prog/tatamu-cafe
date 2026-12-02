@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 38px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(73, 40, 23, 0.10);
+}
+
+.login-logo {
+    max-width: 354px;
+    margin: 0 auto;
+    padding: 12px;
+    border-radius: 8px;
+    background: #29170f;
+}
+
+.login-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.subtitle {
+    text-align: center;
+    color: #b58a32;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+h1 {
+    color: #492817;
+    margin-top: 35px;
+    font-size: 27px;
+}
+
+.description {
+    color: #8b7969;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 10px 0 25px;
+}
+
+label {
+    display: block;
+    color: #492817;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e4d8c7;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #dcae37;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: #ffc629;
+    color: #492817;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #edb51e;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #8b7969;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.back-link:hover {
+    color: #492817;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 35px 25px;
+    }
+}

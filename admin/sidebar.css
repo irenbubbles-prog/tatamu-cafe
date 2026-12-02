@@ -1,0 +1,155 @@
+
+/* STANDAR SIDEBAR SEMUA HALAMAN ADMIN */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: #492817;
+    color: #ffffff;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+.brand {
+    width: 100%;
+    text-align: center;
+    margin: 0 0 35px;
+    padding: 0;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+    margin: 0 auto 10px;
+    object-fit: contain;
+}
+
+.brand p {
+    color: #c8b5a8;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 15px;
+    margin: 0;
+    border-radius: 8px;
+    color: #f8e9d2;
+    background: transparent;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    transition: background .2s, color .2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #ffc629;
+    color: #492817;
+    font-weight: 600;
+}
+
+.sidebar nav a .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    min-width: 22px;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.sidebar .back {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding: 13px 15px;
+    color: #e8d7ca;
+    background: transparent;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+}
+
+.sidebar .back:hover {
+    background: rgba(255, 255, 255, .1);
+    color: #ffffff;
+}
+
+/* PENYESUAIAN LAYOUT DASHBOARD */
+.admin-layout {
+    display: block;
+    min-height: 100vh;
+}
+
+.admin-layout > .main-content {
+    margin-left: 250px;
+    min-width: 0;
+}
+
+/* TAMPILAN HP / TABLET */
+@media (max-width: 800px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 22px 18px;
+        overflow: visible;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        font-size: 13px;
+        padding: 12px 10px;
+    }
+
+    .sidebar .back {
+        margin-top: 15px;
+    }
+
+    .admin-layout > .main-content {
+        margin-left: 0;
+    }
+}
+
+.admin-info .logout-button {
+    width: auto;
+    min-width: 75px;
+    padding: 11px 18px;
+    flex-shrink: 0;
+}

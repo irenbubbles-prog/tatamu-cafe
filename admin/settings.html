@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Cafe - Tatamu Cafe</title>
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="brand-logo" src="../assets/tatamu-logo-horizontal-kuning.png" alt="Tatamu Cafe, Gelato, Workspace">
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="menu.html">
+                <span class="nav-icon">☕</span>
+                <span>Kelola Menu</span>
+            </a>
+            <a href="blog.html">
+                <span class="nav-icon">✎</span>
+                <span>Kelola Blog</span>
+            </a>
+            <a href="gallery.html">
+                <span class="nav-icon">▧</span>
+                <span>Galeri</span>
+            </a>
+            <a href="testimoni.html">
+                <span class="nav-icon">☆</span>
+                <span>Testimoni</span>
+            </a>
+            <a href="settings.html" class="active">
+                <span class="nav-icon">⚙</span>
+                <span>Pengaturan Cafe</span>
+            </a>
+        </nav>
+
+        <a href="../index.html" class="back">← Kembali ke Website</a>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Pengaturan Cafe</h1>
+                <p>Atur informasi dan kontak Tatamu Cafe & Gelato.</p>
+            </div>
+            <button id="logoutButton">Keluar</button>
+        </header>
+
+        <section class="form-card">
+            <h2>Informasi Cafe</h2>
+
+            <form id="settingsForm">
+
+                <label for="cafeName">Nama Cafe</label>
+                <input type="text" id="cafeName" placeholder="Nama cafe" required>
+
+                <label for="address">Alamat Cafe</label>
+                <textarea id="address" placeholder="Masukkan alamat cafe"></textarea>
+
+                <label for="phone">Nomor Telepon / WhatsApp</label>
+                <input type="text" id="phone" placeholder="08xxxxxxxxxx">
+
+                <label for="instagram">Instagram</label>
+                <input type="text" id="instagram" placeholder="@instagram">
+
+                <label for="openingHours">Jam Operasional</label>
+                <textarea id="openingHours" placeholder="Contoh: Senin - Minggu, 10.00 - 22.00"></textarea>
+
+                <label for="mapsUrl">Link Google Maps</label>
+                <input type="url" id="mapsUrl" placeholder="https://maps.google.com/...">
+
+                <button type="submit" id="saveButton">Simpan Pengaturan</button>
+
+                <p id="formMessage"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="settings.js"></script>
+
+</body>
+</html>

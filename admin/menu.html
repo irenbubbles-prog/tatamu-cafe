@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Menu - Tatamu Cafe</title>
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="brand-logo" src="../assets/tatamu-logo-horizontal-kuning.png" alt="Tatamu Cafe, Gelato, Workspace">
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="menu.html" class="active">
+                <span class="nav-icon">☕</span>
+                <span>Kelola Menu</span>
+            </a>
+
+            <a href="blog.html">
+                <span class="nav-icon">✎</span>
+                <span>Kelola Blog</span>
+            </a>
+
+            <a href="gallery.html">
+                <span class="nav-icon">▧</span>
+                <span>Galeri</span>
+            </a>
+
+            <a href="testimoni.html">
+                <span class="nav-icon">☆</span>
+                <span>Testimoni</span>
+            </a>
+
+            <a href="settings.html">
+                <span class="nav-icon">⚙</span>
+                <span>Pengaturan Cafe</span>
+            </a>
+        </nav>
+
+        <a href="../index.html" class="back">← Kembali ke Website</a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Kelola Menu</h1>
+                <p>Atur daftar menu Tatamu Cafe & Gelato.</p>
+            </div>
+            <button id="logoutButton" class="logout">Keluar</button>
+        </header>
+
+        <section class="content">
+            <div class="form-card">
+                <h2 id="formTitle">Tambah Menu Baru</h2>
+
+                <form id="menuForm">
+                    <input type="hidden" id="menuId">
+
+                    <label>Nama Menu</label>
+                    <input type="text" id="name" placeholder="Contoh: Matcha Gelato" required>
+
+                    <label>Kategori</label>
+                    <select id="category" required>
+                        <option value="">Memuat kategori...</option>
+                    </select>
+
+                    <label>Harga (Rp)</label>
+                    <input type="number" id="price" min="0" placeholder="Contoh: 25000" required>
+
+                    <label>Deskripsi</label>
+                    <textarea id="description" placeholder="Deskripsi menu..."></textarea>
+
+                    <label>Link Foto Menu</label>
+                    <input type="url" id="imageUrl" placeholder="https://...">
+
+                    <label class="check">
+                        <input type="checkbox" id="bestSeller">
+                        Tandai sebagai Best Seller
+                    </label>
+
+                    <label class="check">
+                        <input type="checkbox" id="available" checked>
+                        Menu tersedia
+                    </label>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="saveButton">Simpan Menu</button>
+                        <button type="button" id="cancelButton" class="cancel" hidden>Batal Edit</button>
+                    </div>
+
+                    <p id="formMessage"></p>
+                </form>
+            </div>
+
+            <div class="table-card">
+                <div class="table-heading">
+                    <h2>Daftar Menu</h2>
+                    <button id="refreshButton">Muat Ulang</button>
+                </div>
+
+                <p id="listMessage">Memuat data menu...</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Menu</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Status</th>
+                                <th>Best Seller</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menuTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="menu.js"></script>
+</body>
+</html>
