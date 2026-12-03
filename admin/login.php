@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/session.php';
 session_start();
 
 require_once __DIR__ . '/../config/supabase.php';
@@ -75,12 +76,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         } else {
 
-            $_SESSION['admin_id'] = $userId;
-            $_SESSION['access_token'] = $accessToken;
+    // PERBARUI ID SESSION SETELAH LOGIN BERHASIL
+    session_regenerate_id(true);
 
-            header('Location: dashboard.php');
-            exit;
-        }
+    $_SESSION['admin_id'] = $userId;
+    $_SESSION['access_token'] = $accessToken;
+
+    header('Location: dashboard.php');
+    exit;
+}
     }
 }
 ?>

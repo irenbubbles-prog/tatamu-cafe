@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/session.php';
 session_start();
 
 if (empty($_SESSION['admin_id']) || empty($_SESSION['access_token'])) {
