@@ -85,8 +85,8 @@ $gallery = getSupabaseData('gallery', 'select=*&order=created_at.desc');
     <div class="hero-image">
 
         <img
-            src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=1000"
-            alt="Delicious gelato ice cream"
+            src="assets/tatamu-cafe-hero.webp"
+            alt="Tampak luar Tatamu Cafe pada malam hari"
         >
 
         <div class="image-label">
