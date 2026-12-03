@@ -104,10 +104,14 @@ $gallery = getSupabaseData('gallery', 'select=*&order=created_at.desc');
 
     <p class="eyebrow">MORE THAN JUST A CAFE</p>
 
-    <h2>
-        Good Food, Good Mood,<br>
-        <span>Good Memories.</span>
-    </h2>
+    <h2 class="intro-title">
+    <span class="title-desktop">Good Food, Good Mood,</span>
+
+    <span class="title-mobile">Good Food,</span>
+    <span class="title-mobile">Good Mood,</span>
+
+    <span class="title-yellow">Good Memories.</span>
+</h2>
 
     <p>
         Setiap momen punya cerita. Tatamu hadir sebagai tempat

@@ -1043,3 +1043,33 @@ footer small {
     }
 }
 
+/* ABOUT TITLE */
+.intro-title .title-desktop,
+.intro-title .title-mobile,
+.intro-title .title-yellow {
+    display: block;
+}
+
+.intro-title .title-desktop,
+.intro-title .title-mobile {
+    color: var(--brown);
+}
+
+.intro-title .title-yellow {
+    color: var(--yellow);
+}
+
+.intro-title .title-mobile {
+    display: none;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .intro-title .title-desktop {
+        display: none;
+    }
+
+    .intro-title .title-mobile {
+        display: block;
+    }
+}
