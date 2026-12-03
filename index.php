@@ -5,7 +5,10 @@ require_once __DIR__ . '/config/functions.php';
 $menus = getSupabaseData('menu_items', 'select=*,categories(name)&is_available=eq.true&order=created_at.desc');
 $blogs = getSupabaseData('blogs', 'select=*&is_published=eq.true&order=created_at.desc');
 $gallery = getSupabaseData('gallery', 'select=*&order=created_at.desc');
-$testimonials = getSupabaseData('testimonials', 'select=*&is_visible=eq.true&order=created_at.desc');
+$testimonials = getSupabaseData(
+    'testimonials',
+    'select=*&is_visible=eq.true&order=rating.desc,created_at.desc&limit=10'
+);
 ?>
 
 <!DOCTYPE html>
@@ -348,7 +351,7 @@ $testimonials = getSupabaseData('testimonials', 'select=*&is_visible=eq.true&ord
                     </p>
 
                     <h3>
-                        <?= htmlspecialchars($review['customer_name'] ?? 'Pelanggan') ?>
+                        <?= htmlspecialchars($review['customer_nam'] ?? 'Pelanggan') ?>
                     </h3>
 
                     <div class="testimonial-rating">
@@ -361,11 +364,54 @@ $testimonials = getSupabaseData('testimonials', 'select=*&is_visible=eq.true&ord
 
         <?php else: ?>
 
-            <p>Belum ada ulasan pelanggan.</p>
+    <p>Belum ada ulasan pelanggan.</p>
 
-        <?php endif; ?>
+<?php endif; ?>
 
-    </div>
+</div>
+
+<!-- FORM ULASAN PELANGGAN -->
+<div class="testimonial-form-wrapper">
+
+    <h3>Share Your Experience</h3>
+    <p>Ceritakan pengalamanmu saat berkunjung ke Tatamu.</p>
+
+    <?php if (($_GET['review'] ?? '') === 'success'): ?>
+        <p>Terima kasih! Ulasan berhasil dikirim dan menunggu persetujuan admin.</p>
+    <?php elseif (($_GET['review'] ?? '') === 'error'): ?>
+        <p>Ulasan gagal dikirim. Silakan coba lagi.</p>
+    <?php elseif (($_GET['review'] ?? '') === 'invalid'): ?>
+        <p>Mohon lengkapi semua data ulasan.</p>
+    <?php endif; ?>
+
+    <form action="submit-testimonial.php" method="POST">
+
+        <label>Nama</label>
+        <input type="text" name="customer_name" maxlength="100"
+               placeholder="Masukkan nama kamu" required>
+
+        <label>Rating</label>
+        <select name="rating" required>
+            <option value="">Pilih rating</option>
+            <option value="5">★★★★★ - Sangat Puas</option>
+            <option value="4">★★★★ - Puas</option>
+            <option value="3">★★★ - Cukup</option>
+            <option value="2">★★ - Kurang Puas</option>
+            <option value="1">★ - Tidak Puas</option>
+        </select>
+
+        <label>Ulasan</label>
+        <textarea name="message" rows="4" maxlength="1000"
+                  placeholder="Bagaimana pengalamanmu di Tatamu?"
+                  required></textarea>
+
+        <button type="submit" class="primary-button">
+            Kirim Ulasan
+        </button>
+
+    </form>
+
+</div>
 
 </section>
 

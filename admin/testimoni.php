@@ -125,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
 
             $testimonialData = [
-                'customer_name' => $customerName,
+            'customer_name' => $customerName,
                 'message' => $message,
                 'rating' => $rating,
                 'is_visible' => $isVisible
