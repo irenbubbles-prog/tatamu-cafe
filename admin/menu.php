@@ -232,15 +232,6 @@ if (!empty($_GET['edit'])) {
                 <span>Galeri</span>
             </a>
 
-            <a href="testimoni.php">
-                <span class="nav-icon">☆</span>
-                <span>Testimoni</span>
-            </a>
-
-            <a href="settings.php">
-                <span class="nav-icon">⚙</span>
-                <span>Pengaturan Cafe</span>
-            </a>
         </nav>
 
         <a href="../index.php" class="back">← Kembali ke Website</a>

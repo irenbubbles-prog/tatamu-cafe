@@ -45,17 +45,26 @@ $testimonialCount = getAdminCount('testimonials');
         </div>
 
         <nav>
-            <a href="dashboard.php" class="active">
-                <span class="nav-icon">▦</span>
-                <span>Dashboard</span>
-            </a>
+    <a href="dashboard.php" class="active">
+        <span class="nav-icon">▦</span>
+        <span>Dashboard</span>
+    </a>
 
-            <a href="menu.php"><span class="nav-icon">☕</span><span>Kelola Menu</span></a>
-            <a href="blog.php"><span class="nav-icon">✎</span><span>Kelola Blog</span></a>
-            <a href="gallery.php"><span class="nav-icon">▧</span><span>Galeri</span></a>
-            <a href="testimoni.php"><span class="nav-icon">☆</span><span>Testimoni</span></a>
-            <a href="settings.php"><span class="nav-icon">⚙</span><span>Pengaturan Cafe</span></a>
-        </nav>
+    <a href="menu.php">
+        <span class="nav-icon">☕</span>
+        <span>Kelola Menu</span>
+    </a>
+
+    <a href="blog.php">
+        <span class="nav-icon">✎</span>
+        <span>Kelola Blog</span>
+    </a>
+
+    <a href="gallery.php">
+        <span class="nav-icon">▧</span>
+        <span>Galeri</span>
+    </a>
+</nav>
 
         <a href="../index.php" class="back">← Kembali ke Website</a>
     </aside>
