@@ -22,7 +22,6 @@ function getAdminCount($table) {
 $menuCount = getAdminCount('menu_items');
 $blogCount = getAdminCount('blogs');
 $galleryCount = getAdminCount('gallery');
-$testimonialCount = getAdminCount('testimonials');
 ?>
 
 <!DOCTYPE html>
@@ -45,26 +44,26 @@ $testimonialCount = getAdminCount('testimonials');
         </div>
 
         <nav>
-    <a href="dashboard.php" class="active">
-        <span class="nav-icon">▦</span>
-        <span>Dashboard</span>
-    </a>
+            <a href="dashboard.php" class="active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
 
-    <a href="menu.php">
-        <span class="nav-icon">☕</span>
-        <span>Kelola Menu</span>
-    </a>
+            <a href="menu.php">
+                <span class="nav-icon">☕</span>
+                <span>Kelola Menu</span>
+            </a>
 
-    <a href="blog.php">
-        <span class="nav-icon">✎</span>
-        <span>Kelola Blog</span>
-    </a>
+            <a href="blog.php">
+                <span class="nav-icon">✎</span>
+                <span>Kelola Blog</span>
+            </a>
 
-    <a href="gallery.php">
-        <span class="nav-icon">▧</span>
-        <span>Galeri</span>
-    </a>
-</nav>
+            <a href="gallery.php">
+                <span class="nav-icon">▧</span>
+                <span>Galeri</span>
+            </a>
+        </nav>
 
         <a href="../index.php" class="back">← Kembali ke Website</a>
     </aside>
@@ -108,31 +107,25 @@ $testimonialCount = getAdminCount('testimonials');
 
             <div class="stats-grid">
 
-                <div class="stat-card">
-                    <div class="stat-icon coffee">☕</div>
-                    <p>Total Menu</p>
-                    <h3><?= $menuCount ?></h3>
-                </div>
+    <div class="stat-card">
+        <div class="stat-icon coffee">☕</div>
+        <p>Total Menu</p>
+        <h3><?= $menuCount ?></h3>
+    </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon blog">✎</div>
-                    <p>Total Blog</p>
-                    <h3><?= $blogCount ?></h3>
-                </div>
+    <div class="stat-card">
+        <div class="stat-icon blog">✎</div>
+        <p>Total Blog</p>
+        <h3><?= $blogCount ?></h3>
+    </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon gallery">▧</div>
-                    <p>Total Galeri</p>
-                    <h3><?= $galleryCount ?></h3>
-                </div>
+    <div class="stat-card">
+        <div class="stat-icon gallery">▧</div>
+        <p>Total Galeri</p>
+        <h3><?= $galleryCount ?></h3>
+    </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon review">☆</div>
-                    <p>Total Testimoni</p>
-                    <h3><?= $testimonialCount ?></h3>
-                </div>
-
-            </div>
+</div>
         </section>
 
         <footer>

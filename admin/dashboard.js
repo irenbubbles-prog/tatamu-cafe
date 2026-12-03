@@ -58,18 +58,16 @@ async function loadDashboard() {
     dashboardMessage.textContent = "";
 
     try {
-        const [menus, blogs, galleries, testimonials] =
-            await Promise.all([
-                getCount("menu_items"),
-                getCount("blogs"),
-                getCount("gallery"),
-                getCount("testimonials")
-            ]);
+        const [menus, blogs, galleries] =
+    await Promise.all([
+        getCount("menu_items"),
+        getCount("blogs"),
+        getCount("gallery")
+    ]);
 
         document.getElementById("menuCount").textContent = menus;
         document.getElementById("blogCount").textContent = blogs;
         document.getElementById("galleryCount").textContent = galleries;
-        document.getElementById("testimonialCount").textContent = testimonials;
 
     } catch (error) {
         dashboardMessage.textContent =

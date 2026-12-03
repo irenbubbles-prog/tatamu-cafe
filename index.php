@@ -1,14 +1,9 @@
-
 <?php
 require_once __DIR__ . '/config/functions.php';
 
 $menus = getSupabaseData('menu_items', 'select=*,categories(name)&is_available=eq.true&order=created_at.desc');
 $blogs = getSupabaseData('blogs', 'select=*&is_published=eq.true&order=created_at.desc');
 $gallery = getSupabaseData('gallery', 'select=*&order=created_at.desc');
-$testimonials = getSupabaseData(
-    'testimonials',
-    'select=*&is_visible=eq.true&order=rating.desc,created_at.desc&limit=10'
-);
 ?>
 
 <!DOCTYPE html>
@@ -320,60 +315,6 @@ $testimonials = getSupabaseData(
     </div>
 
 </section>
-
-
-
-
-<!-- TESTIMONIAL SECTION -->
-<section class="intro testimonial-section" id="testimonials">
-
-    <p class="eyebrow">KIND WORDS</p>
-
-    <h2>
-        Moments Worth<br>
-        <span>Remembering.</span>
-    </h2>
-
-    <div class="testimonial-grid" id="publicTestimonialGrid">
-
-        <?php if (isset($testimonials['error'])): ?>
-
-            <p>Ulasan belum dapat dimuat.</p>
-
-        <?php elseif (!empty($testimonials)): ?>
-
-            <?php foreach ($testimonials as $review): ?>
-
-                <div class="testimonial-card">
-
-                    <p class="testimonial-message">
-                        "<?= htmlspecialchars($review['message'] ?? '') ?>"
-                    </p>
-
-                    <h3>
-                        <?= htmlspecialchars($review['customer_nam'] ?? 'Pelanggan') ?>
-                    </h3>
-
-                    <div class="testimonial-rating">
-                        <?= str_repeat('★', max(0, min(5, (int)($review['rating'] ?? 0)))) ?>
-                    </div>
-
-                </div>
-
-            <?php endforeach; ?>
-
-        <?php else: ?>
-
-    <p>Belum ada ulasan pelanggan.</p>
-
-<?php endif; ?>
-
-</div>
-
-
-
-</section>
-
 
 
 <!-- LOCATION & OPENING HOURS -->

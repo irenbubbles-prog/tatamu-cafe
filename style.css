@@ -385,30 +385,8 @@ img {
     margin-top: 5px;
 }
 
-.testimonial-section {
-    background: var(--cream);
-}
 
-.testimonial-card {
-    max-width: 700px;
-    margin: 35px auto 0;
-    padding: 35px;
-    background: var(--white);
-    border-radius: 15px;
-    border-bottom: 4px solid var(--yellow);
-}
 
-.testimonial-card p {
-    font-family: 'Playfair Display', serif;
-    font-size: 21px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-.testimonial-card span {
-    color: var(--muted);
-    font-size: 12px;
-}
 
 .visit-section {
     padding: 90px 8%;
@@ -606,14 +584,6 @@ footer small {
     .visit-section {
         grid-template-columns: 1fr;
         padding: 75px 7%;
-    }
-
-    .testimonial-card {
-        padding: 25px;
-    }
-
-    .testimonial-card p {
-        font-size: 18px;
     }
 
     footer {
@@ -848,115 +818,6 @@ footer small {
 }
 
 
-/* =====================================
-   TATAMU CAFE - PREMIUM TESTIMONIAL
-===================================== */
-
-.testimonial-section {
-    background: var(--brown-dark);
-    color: var(--white);
-    padding: 100px 8%;
-    text-align: center;
-}
-
-.testimonial-section .eyebrow {
-    color: var(--yellow);
-    margin-bottom: 18px;
-}
-
-.testimonial-section h2 {
-    color: var(--white);
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(36px, 4vw, 54px);
-    line-height: 1.25;
-    margin-bottom: 15px;
-}
-
-.testimonial-section h2 span {
-    color: var(--yellow);
-}
-
-.testimonial-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    max-width: 1100px;
-    margin: 55px auto 0;
-    text-align: left;
-}
-
-.testimonial-grid > p {
-    color: #e8d9c9;
-    text-align: center;
-    grid-column: 1 / -1;
-}
-
-.testimonial-section .testimonial-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-height: 220px;
-    margin: 0;
-    padding: 28px;
-    background: #382116;
-    border: 1px solid rgba(251, 176, 64, .25);
-    border-radius: 12px;
-    border-bottom: 3px solid var(--yellow);
-    transition: .3s ease;
-}
-
-.testimonial-section .testimonial-card:hover {
-    transform: translateY(-6px);
-    background: #43291b;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, .18);
-}
-
-.testimonial-stars {
-    color: var(--yellow);
-    font-size: 16px;
-    letter-spacing: 4px;
-    margin-bottom: 22px;
-}
-
-.testimonial-section .testimonial-card p {
-    color: #f5e9dc;
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    line-height: 1.9;
-    margin-bottom: 25px;
-    flex: 1;
-}
-
-.testimonial-section .testimonial-card span {
-    color: var(--yellow);
-    font-size: 12px;
-    font-weight: 600;
-    margin-top: auto;
-}
-
-@media (max-width: 900px) {
-    .testimonial-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .testimonial-section {
-        padding: 75px 7%;
-    }
-
-    .testimonial-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        margin-top: 35px;
-    }
-
-    .testimonial-section .testimonial-card {
-        min-height: 190px;
-        padding: 23px;
-    }
-}
 
 /* =====================================
    TATAMU CAFE - CONTACT SECTION
@@ -1182,82 +1043,3 @@ footer small {
     }
 }
 
-/* TESTIMONIAL FORM */
-.testimonial-form-wrapper {
-    max-width: 650px;
-    margin: 70px auto 0;
-    padding: 35px;
-    background: #fff9ed;
-    border: 1px solid #ffe49a;
-    border-radius: 18px;
-    text-align: left;
-}
-
-.testimonial-form-wrapper h3 {
-    color: #492817;
-    font-family: 'Poppins', sans-serif;
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.testimonial-form-wrapper > p {
-    color: #8b7969;
-    margin-bottom: 25px;
-}
-
-.testimonial-form-wrapper form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.testimonial-form-wrapper label {
-    color: #492817;
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.testimonial-form-wrapper input,
-.testimonial-form-wrapper select,
-.testimonial-form-wrapper textarea {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #e5d5c2;
-    border-radius: 9px;
-    background: #ffffff;
-    color: #492817;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-}
-
-.testimonial-form-wrapper input:focus,
-.testimonial-form-wrapper select:focus,
-.testimonial-form-wrapper textarea:focus {
-    border-color: #ffc629;
-}
-
-.testimonial-form-wrapper textarea {
-    resize: vertical;
-    min-height: 110px;
-}
-
-.testimonial-form-wrapper button {
-    margin-top: 12px;
-    border: none;
-    cursor: pointer;
-    align-self: flex-start;
-}
-
-.review-notice {
-    color: #492817;
-    margin-bottom: 15px;
-    font-size: 14px;
-}
-
-@media (max-width: 600px) {
-    .testimonial-form-wrapper {
-        padding: 22px;
-        margin-top: 45px;
-    }
-}
