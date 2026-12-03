@@ -1,6 +1,4 @@
-
 <?php
-require_once __DIR__ . '/config/functions.php';
 require_once __DIR__ . '/config/supabase.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -18,7 +16,7 @@ if ($name === '' || $message === '' || $rating < 1 || $rating > 5) {
 }
 
 $data = [
-    'customer_nam' => $name,
+    'customer_name' => $name,
     'message' => $message,
     'rating' => $rating,
     'is_visible' => false
