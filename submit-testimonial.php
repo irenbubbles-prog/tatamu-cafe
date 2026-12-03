@@ -43,7 +43,12 @@ curl_close($ch);
 if ($status >= 200 && $status < 300) {
     header('Location: index.php?review=success#testimonials');
 } else {
-    header('Location: index.php?review=error#testimonials');
+    http_response_code(500);
+    echo '<h3>Gagal menyimpan ulasan</h3>';
+    echo '<p>HTTP Status: ' . $status . '</p>';
+    echo '<pre>' . htmlspecialchars($response ?? 'Tidak ada respons') . '</pre>';
 }
+
+exit;
 
 exit;
